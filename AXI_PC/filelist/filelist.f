@@ -1,0 +1,9 @@
+../../SPI_PC/design/bit_cnt.v
+../../SPI_PC/design/control_unit.v
+../../SPI_PC/design/sclk_int.v
+../../SPI_PC/design/shift_reg.v
+../../SPI_PC/design/top.v
+../design/axi4_lite_master.v
+../design/axi4_lite_slave.v
+../design/axi4_lite_top.v
+../tb/tb_axi4_lite_top.v
