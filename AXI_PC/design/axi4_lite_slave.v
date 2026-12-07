@@ -107,8 +107,9 @@ module axi4_lite_slave #(
 
 	    AWREADY       <= 1'b0;
 	    WREADY        <= 1'b0;
+	    start         <= 1'b0;
 
-	    if(AWVALID && WVALID && !AWREADY && !WREADY )
+	    if(AWVALID && !AWREADY)
 	    begin
 	        AWREADY <= 1'b1;
 	    end
@@ -116,7 +117,6 @@ module axi4_lite_slave #(
 	    if(WVALID && !WREADY)
 	    begin
 	        WREADY <= 1'b1;
-	    start         <= 1'b0;
 
 
 	        case(AWADDR)
@@ -142,9 +142,11 @@ module axi4_lite_slave #(
 	    end
 
 		if(BVALID && BREADY)
-		        tx_data <= tx_reg[7:0];
-
-	        	frq_sel <= clock_reg[2:0];
+		begin
+			BVALID  <= 1'b0;
+			tx_data <= tx_reg[7:0];
+		end
+		frq_sel <= clock_reg[2:0];
 
 
 		if (transfer_done)
@@ -203,11 +205,11 @@ module axi4_lite_slave #(
 	    RRESP  <= 2'b00;
 	end
 
-	else if (ARREADY)
+	if (ARREADY)
 		ARREADY <= 1'b0;
 
 	// read response complete
-	else if (RVALID && RREADY)
+	if (RVALID && RREADY)
 		begin
 		RVALID <= 1'b0;
 		end

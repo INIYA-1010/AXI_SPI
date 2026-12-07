@@ -1,0 +1,25 @@
+name: RTL Simulation CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  rtl-simulation:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Icarus Verilog
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y iverilog
+
+      - name: Compile and run AXI_SPI testbench
+        run: |
+          iverilog -g2005 -o sim.vvp SPI_PC/design/bit_cnt.v SPI_PC/design/control_unit.v SPI_PC/design/sclk_int.v SPI_PC/design/shift_reg.v SPI_PC/design/top.v AXI_PC/design/axi4_lite_master.v AXI_PC/design/axi4_lite_slave.v AXI_PC/design/axi4_lite_top.v AXI_PC/tb/tb_axi4_lite_top.v
+          vvp sim.vvp > sim.log
+          grep -q "FAIL        : 0" sim.log && grep -q "PASS        : 14" sim.log
